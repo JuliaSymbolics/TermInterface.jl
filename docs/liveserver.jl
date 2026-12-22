@@ -15,8 +15,8 @@ push!(ARGS, "liveserver")
 import LiveServer
 LiveServer.servedocs(;
     # Documentation root where make.jl and src/ are located
-    foldername=joinpath(repo_root, "docs"),
-    skip_dirs=[
+    foldername = joinpath(repo_root, "docs"),
+    skip_dirs = [
         # exclude assets folder because it is modified by docs/make.jl
         joinpath(repo_root, "docs", "src", "assets"),
     ],
