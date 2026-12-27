@@ -10,4 +10,11 @@ children(e::Expr) = e.args
 operation(e::Expr) = iscall(e) ? first(children(e)) : error("operation called on a non-function call expression")
 arguments(e::Expr) = iscall(e) ? @view(e.args[2:end]) : error("arguments called on a non-function call expression")
 
-maketerm(::Type{Expr}, head, args, metadata) = Expr(head, args...)
+function maketerm(::Type{Expr}, head, args, metadata)
+    if head isa Symbol && args isa Union{Vector, SubArray, Base.Generator{<:Vector}}
+        ex = Expr(head)
+        append!(ex.args, args)
+        return ex
+    end
+    return Expr(head, args...)
+end
