@@ -26,6 +26,23 @@ using Test
     @test ex == maketerm(Expr, :ref, [:arr, :i, :j], nothing)
 end
 
+@testset "maketerm Expr arguments" begin
+    @test maketerm(Expr, :block, Any[], nothing) == Expr(:block)
+    @test maketerm(Expr, :block, (), nothing) == Expr(:block)
+
+    args = Any[:a, :b, :c]
+    expected = Expr(:tuple, :a, :b, :c)
+    ex = @inferred maketerm(Expr, :tuple, args, nothing)
+    @test ex == expected
+    @test ex.args !== args
+
+    @test maketerm(Expr, :tuple, [:a, :b, :c], nothing) == expected
+    @test maketerm(Expr, :tuple, arguments(:(f(a, b, c))), nothing) == expected
+    @test maketerm(Expr, :tuple, (:a, :b, :c), nothing) == expected
+    @test maketerm(Expr, :tuple, (x for x in args), nothing) == expected
+    @test_throws TypeError maketerm(Expr, 1, args, nothing)
+end
+
 @testset "Unsorted arguments" begin
     struct Sum
         d::Dict{Int, Any}
