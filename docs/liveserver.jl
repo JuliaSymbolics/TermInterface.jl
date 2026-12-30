@@ -8,9 +8,6 @@ import Pkg
 Pkg.activate(@__DIR__)
 using TermInterface
 
-# Communicate with docs/make.jl that we are running in live mode
-push!(ARGS, "liveserver")
-
 # Run LiveServer.servedocs(...)
 import LiveServer
 LiveServer.servedocs(;
