@@ -1,9 +1,6 @@
 using Documenter
 using TermInterface
 
-const TERMINTERFACE_PATH = dirname(pathof(TermInterface))
-
-
 makedocs(
     modules = [TermInterface],
     sitename = "TermInterface.jl",
